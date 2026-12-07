@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "TubeMaster Pro",
+  "version": "9.0",
+  "description": "Кастомизация YouTube, темы, перевод и чистка",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "https://translate.googleapis.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TubeMaster Pro"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}

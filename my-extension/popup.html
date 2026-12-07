@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+      </svg>
+      <span>TubeMaster</span>
+    </div>
+  </header>
+
+  <div class="status-bar">
+    <span class="status-text" data-i18n="statusActive">Расширение активно</span>
+    <label class="switch">
+      <input type="checkbox" id="globalToggle" checked>
+      <span class="slider round"></span>
+    </label>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="theme" data-i18n="tabTheme">Моя тема</button>
+    <button class="tab-btn" data-tab="features" data-i18n="tabFeatures">Функции</button>
+    <button class="tab-btn" data-tab="clean" data-i18n="tabClean">Чистка</button>
+  </nav>
+
+  <main class="content">
+    
+    <div id="theme" class="tab-content active">
+      <h3 class="section-title" data-i18n="themeTitle">Настройка интерфейса</h3>
+      
+      <div class="settings-group">
+        <label class="setting-row">
+          <span data-i18n="customBg">Свой фон (URL картинки)</span>
+        </label>
+        <input type="text" id="customBg" class="custom-input" placeholder="https://example.com/bg.jpg">
+      </div>
+
+      <div class="settings-group">
+        <label class="setting-row">
+          <span data-i18n="accentColor">Акцентный цвет (кнопки)</span>
+          <input type="color" id="accentColor" value="#ff0000" class="color-picker">
+        </label>
+        <label class="setting-row">
+          <span data-i18n="textColor">Цвет текста</span>
+          <input type="color" id="textColor" value="#ffffff" class="color-picker">
+        </label>
+        <label class="setting-row">
+          <span data-i18n="uiColor">Цвет интерфейса (панели)</span>
+          <input type="color" id="uiColor" value="#212121" class="color-picker">
+        </label>
+      </div>
+
+      <h3 class="section-title" data-i18n="effects">Эффекты</h3>
+      <div class="settings-group">
+        <label class="setting-row">
+          <span data-i18n="glass">Эффект стекла</span>
+          <input type="checkbox" id="glassEffect">
+        </label>
+        <label class="setting-row">
+          <span data-i18n="glow">Свечение элементов</span>
+          <input type="checkbox" id="glowEffect">
+        </label>
+      </div>
+      
+      <button id="resetThemeBtn" class="reset-btn" data-i18n="resetBtn">Сбросить настройки темы</button>
+    </div>
+
+    <div id="features" class="tab-content">
+      <h3 class="section-title" data-i18n="featTitle">Удобство</h3>
+      <div class="settings-group">
+        <label class="setting-row">
+          <span data-i18n="translateUI">Язык интерфейса</span>
+          <select id="uiLanguage" class="lang-select">
+            <option value="ru">Русский</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+        <label class="setting-row">
+          <span data-i18n="transBtn">Кнопка перевода описания</span>
+          <input type="checkbox" id="showTranslateBtn">
+        </label>
+      </div>
+
+      <h3 class="section-title" data-i18n="tabFeatures">Фишки</h3>
+      <div class="settings-group">
+        <label class="setting-row">
+          <span data-i18n="turboMode">Турбо-режим (Ускорение)</span>
+          <input type="checkbox" id="turboMode">
+        </label>
+        <label class="setting-row">
+          <span data-i18n="vpnStub">Заглушка "Нет VPN"</span>
+          <input type="checkbox" id="vpnStub">
+        </label>
+        <label class="setting-row">
+          <span data-i18n="watermark">Ватермарк TubeMaster</span>
+          <input type="checkbox" id="showWatermark">
+        </label>
+        <label class="setting-row">
+          <span data-i18n="stealthWm">Скрыть ватермарк от других</span>
+          <input type="checkbox" id="stealthWatermark">
+        </label>
+        <label class="setting-row">
+          <span data-i18n="cinema">Кинематографичный фокус</span>
+          <input type="checkbox" id="cinemaFocus">
+        </label>
+      </div>
+    </div>
+
+    <div id="clean" class="tab-content">
+      <h3 class="section-title" data-i18n="cleanTitle">Элементы</h3>
+      <div class="settings-group">
+        <label class="setting-row">
+          <span data-i18n="hideShorts">Скрыть Shorts</span>
+          <input type="checkbox" id="hideShorts">
+        </label>
+        <label class="setting-row">
+          <span data-i18n="hideComms">Скрыть комментарии</span>
+          <input type="checkbox" id="hideComments">
+        </label>
+        <label class="setting-row">
+          <span data-i18n="hideSidebar">Скрыть боковую панель</span>
+          <input type="checkbox" id="hideSidebar">
+        </label>
+        <label class="setting-row">
+          <span data-i18n="hideHome">Скрыть главную страницу</span>
+          <input type="checkbox" id="hideHome">
+        </label>
+        <label class="setting-row" style="border-top: 1px solid var(--border); margin-top: 5px; padding-top: 12px;">
+          <span data-i18n="hideAcc">Скрыть аккаунт</span>
+          <input type="checkbox" id="hideAccount">
+        </label>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <button id="saveBtn" data-i18n="saveBtn">Применить</button>
+  </footer>
+  
+  <script src="locales.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
